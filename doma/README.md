@@ -78,3 +78,18 @@ Model se stahuje z Hugging Face při prvním spuštění. Notebook nevyžaduje O
 - [Oficiální model na Hugging Face](https://huggingface.co/Qwen/Qwen3-VL-2B-Instruct)
 - [Dokumentace Qwen3-VL v Transformers](https://huggingface.co/docs/transformers/model_doc/qwen3_vl)
 - [Hlavní rozcestník](index.html)
+
+
+## Vyměnitelná data a vizualizace
+
+Vstupní data jsou oddělena od notebooků ve složce [data/](data/README.md). Je připraveno devět samostatných karet: Myš, Kocour, Ryba, Slon, Lemur, Zajíc, Čáp, Páv a Kozel.
+
+- [Návod k výměně souborů](data/README.md)
+- [Manifest karet](data/cards/manifest.json)
+- [Vizualizace výsledků a matice podobnosti](visualizace.html)
+
+V každé kartě nahraďte `story.md` původním českým textem a nahrajte ilustraci jako `illustration.jpg`. Notebooky se pokusí načíst tyto soubory přímo z GitHubu. Pokud skutečný vstup chybí nebo je stále označený jako placeholder, notebook nabídne nahrání přes Colab / Google Drive.
+
+V notebooku změňte `ANIMAL_ID` na identifikátor karty (`mys`, `kocour`, `ryba`, `slon`, `lemur`, `zajic`, `cap`, `pav`, `kozel`). Není nutné upravovat vlastní kód načítání ani vizualizaci.
+
+**Poznámka k současnému stavu:** devět karet obsahuje pouze výměnná místa. Nejde o skutečné pohádky ani ilustrace. Výsledkový registr je prázdný, dokud do něj nebudou přidány skutečné výstupy.
