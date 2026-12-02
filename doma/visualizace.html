@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="cs"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Semantic Gap · Výsledky</title>
+<style>
+:root{color-scheme:dark;--bg:#111318;--panel:#1b1f27;--line:#343b48;--text:#edf0f5;--muted:#a5adbb;--accent:#c5a6ff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 system-ui,sans-serif}.wrap{max-width:1100px;margin:auto;padding:24px 16px 60px}a{color:#9bc5ff}h1{font-size:clamp(2rem,6vw,3.5rem);margin:.2em 0}p,.muted{color:var(--muted)}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}.card,.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px;margin:12px 0}.tag{color:var(--accent);font-size:.75rem;text-transform:uppercase;letter-spacing:.12em}.empty{padding:24px;border:1px dashed #596170;border-radius:12px;color:var(--muted)}table{border-collapse:collapse;width:100%;font-size:.85rem;display:block;overflow:auto}td,th{padding:9px;border-bottom:1px solid var(--line);white-space:nowrap;text-align:right}td:first-child,th:first-child{text-align:left}.ok{color:#9ed6b0}.missing{color:#e8bc83}
+</style></head><body><main class="wrap">
+<p class="tag">SEMANTIC GAP · BASELINE</p><h1>Výsledky a vizualizace</h1>
+<p>Rozhraní načítá registr výsledků z <code>data/results/index.json</code>. Výměna vstupních karet nemění tuto stránku.</p>
+<p><a href="index.html">← Zpět na hlavní rozcestník</a> · <a href="data/README.md">Jak vyměnit data</a></p>
+<section><h2>Vstupní karty</h2><div id="cards" class="grid"><div class="empty">Načítám registr karet…</div></div></section>
+<section><h2>Dokončené embeddingy</h2><div id="runs" class="empty">Načítám registr výsledků…</div></section>
+<section><h2>Matice kosinové podobnosti</h2><div id="matrix" class="empty">Matice se zobrazí, až budou k dispozici alespoň dva kompatibilní embeddingy.</div></section>
+</main><script>
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const cosine=(a,b)=>{if(!Array.isArray(a)||!Array.isArray(b)||a.length!==b.length)return null;let d=0,x=0,y=0;for(let i=0;i<a.length;i++){d+=a[i]*b[i];x+=a[i]*a[i];y+=b[i]*b[i]}return x&&y?d/Math.sqrt(x*y):null};
+async function json(path){const r=await fetch(path,{cache:"no-store"});if(!r.ok)throw Error(path+" HTTP "+r.status);return r.json()}
+async function init(){
+ try{const m=await json("data/cards/manifest.json");document.querySelector("#cards").innerHTML=m.cards.map(c=>'<article class="card"><div class="tag">'+esc(c.id)+'</div><h3>'+esc(c.label)+'</h3><div class="'+(c.status==="ready"?"ok":"missing")+'">'+(c.status==="ready"?"Data připravena":"Čeká na výměnu placeholderů")+'</div><p class="muted">Obraz: '+esc(c.image_file)+'<br>Text: '+esc(c.text_file)+'</p></article>').join("")}
+ catch(e){document.querySelector("#cards").textContent="Registr karet se nepodařilo načíst: "+e.message}
+ try{
+ const idx=await json("data/results/index.json"),runs=idx.runs||[];
+ if(!runs.length){document.querySelector("#runs").innerHTML='<div class="empty">Zatím žádné výsledky. Po výpočtu přidejte záznamy do data/results/index.json.</div>';return}
+ const loaded=[];
+ for(const r of runs){const v=await json(r.embedding);if(Array.isArray(v.vector))loaded.push({...r,vector:v.vector})}
+ document.querySelector("#runs").innerHTML='<div class="grid">'+loaded.map(r=>'<article class="card"><div class="tag">'+esc(r.mode)+'</div><h3>'+esc(r.animal_label||r.animal)+'</h3><p>'+esc(r.model||"Model neuveden")+'</p><p class="ok">Vektor: '+r.vector.length+' hodnot</p><p><a href="'+esc(r.embedding)+'">Embedding JSON</a>'+(r.metadata?' · <a href="'+esc(r.metadata)+'">Metadata</a>':'')+'</p></article>').join("")+'</div>';
+ const compatible=loaded.filter(r=>r.model===loaded[0].model);if(compatible.length>1){let h='<table><thead><tr><th></th>'+compatible.map(r=>'<th>'+esc(r.animal)+' · '+esc(r.mode)+'</th>').join("")+'</tr></thead><tbody>';compatible.forEach(a=>{h+='<tr><th>'+esc(a.animal)+' · '+esc(a.mode)+'</th>'+compatible.map(b=>{const s=cosine(a.vector,b.vector);return '<td>'+(s===null?'nekompatibilní':s.toFixed(4))+'</td>'}).join("")+'</tr>'});h+='</tbody></table>';document.querySelector("#matrix").innerHTML=h}
+ }catch(e){document.querySelector("#runs").textContent="Registr výsledků zatím není dostupný: "+e.message}
+}
+init();
+</script></body></html>
