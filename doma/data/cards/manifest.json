@@ -1,0 +1,79 @@
+{
+  "schema_version": 1,
+  "project": "SEMANTIC GAP · BASELINE",
+  "language": "cs",
+  "cards": [
+    {
+      "id": "mys",
+      "label": "Myš",
+      "folder": "mys",
+      "image_file": "illustration.jpg",
+      "text_file": "story.md",
+      "status": "placeholder"
+    },
+    {
+      "id": "kocour",
+      "label": "Kocour",
+      "folder": "kocour",
+      "image_file": "illustration.jpg",
+      "text_file": "story.md",
+      "status": "placeholder"
+    },
+    {
+      "id": "ryba",
+      "label": "Ryba",
+      "folder": "ryba",
+      "image_file": "illustration.jpg",
+      "text_file": "story.md",
+      "status": "placeholder"
+    },
+    {
+      "id": "slon",
+      "label": "Slon",
+      "folder": "slon",
+      "image_file": "illustration.jpg",
+      "text_file": "story.md",
+      "status": "placeholder"
+    },
+    {
+      "id": "lemur",
+      "label": "Lemur",
+      "folder": "lemur",
+      "image_file": "illustration.jpg",
+      "text_file": "story.md",
+      "status": "placeholder"
+    },
+    {
+      "id": "zajic",
+      "label": "Zajíc",
+      "folder": "zajic",
+      "image_file": "illustration.jpg",
+      "text_file": "story.md",
+      "status": "placeholder"
+    },
+    {
+      "id": "cap",
+      "label": "Čáp",
+      "folder": "cap",
+      "image_file": "illustration.jpg",
+      "text_file": "story.md",
+      "status": "placeholder"
+    },
+    {
+      "id": "pav",
+      "label": "Páv",
+      "folder": "pav",
+      "image_file": "illustration.jpg",
+      "text_file": "story.md",
+      "status": "placeholder"
+    },
+    {
+      "id": "kozel",
+      "label": "Kozel",
+      "folder": "kozel",
+      "image_file": "illustration.jpg",
+      "text_file": "story.md",
+      "status": "placeholder"
+    }
+  ]
+}
